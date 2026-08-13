@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Catálogo — OMEGA Mochilas</title>
+<meta name="description" content="Descubrí todas las mochilas OMEGA: urbanas, outdoor, de viaje, deportivas e infantiles." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%22 stop-color=%22%232457e8%22/><stop offset=%221%22 stop-color=%22%2312b886%22/></linearGradient></defs><rect rx=%2224%22 width=%22100%22 height=%22100%22 fill=%22url(%23g)%22/></svg>" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>
+      OMEGA
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html" class="active">Catálogo</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="cartToggle" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        <span class="cart-count" data-cart-count>0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> / <span>Catálogo</span></div>
+    <h1 style="margin-top:0.6rem;">Nuestro catálogo</h1>
+    <p style="margin-top:0.6rem;">Explorá mochilas urbanas, outdoor, de viaje, deportivas e infantiles hechas para acompañarte.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 2.4rem;">
+  <div class="container catalog-layout">
+
+    <!-- Filtros -->
+    <aside class="filters">
+      <div class="filter-group">
+        <h4>Categoría</h4>
+        <label class="filter-option"><input type="checkbox" value="urbanas" class="cat-filter" /> Urbanas</label>
+        <label class="filter-option"><input type="checkbox" value="outdoor" class="cat-filter" /> Outdoor</label>
+        <label class="filter-option"><input type="checkbox" value="viaje" class="cat-filter" /> Viaje</label>
+        <label class="filter-option"><input type="checkbox" value="deportivas" class="cat-filter" /> Deportivas</label>
+        <label class="filter-option"><input type="checkbox" value="ninos" class="cat-filter" /> Niños</label>
+      </div>
+      <div class="filter-group">
+        <h4>Precio máximo</h4>
+        <div class="price-range">
+          <input type="range" id="priceRange" min="30" max="200" value="200" step="5" />
+          <span class="price-range-value" id="priceRangeValue">Hasta $200</span>
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Otros</h4>
+        <label class="filter-option"><input type="checkbox" id="onlyOffers" /> Solo ofertas</label>
+        <label class="filter-option"><input type="checkbox" id="onlyNew" /> Solo novedades</label>
+      </div>
+      <button class="btn btn-outline btn-block" id="clearFilters">Limpiar filtros</button>
+    </aside>
+
+    <!-- Resultados -->
+    <div>
+      <div class="catalog-toolbar">
+        <span class="result-count" id="resultCount">12 productos</span>
+        <div style="display:flex; gap:0.8rem; align-items:center;">
+          <input type="search" id="searchInput" placeholder="Buscar mochila..." style="padding:0.6rem 1rem; border-radius:999px; border:1.5px solid var(--c-border);" />
+          <select id="sortSelect">
+            <option value="relevance">Más relevantes</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+            <option value="rating">Mejor calificados</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="catalogGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <h3>No encontramos mochilas con esos filtros</h3>
+        <p>Probá ajustando la búsqueda o limpiando los filtros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>
+        OMEGA
+      </a>
+      <p>Mochilas diseñadas para moverse con vos: ciudad, montaña, aeropuerto o cancha.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Tienda</h4>
+      <ul class="footer-links">
+        <li><a href="catalogo.html?cat=urbanas">Urbanas</a></li>
+        <li><a href="catalogo.html?cat=outdoor">Outdoor</a></li>
+        <li><a href="catalogo.html?cat=viaje">Viaje</a></li>
+        <li><a href="catalogo.html?cat=deportivas">Deportivas</a></li>
+        <li><a href="catalogo.html?cat=ninos">Niños</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ayuda</h4>
+      <ul class="footer-links">
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="carrito.html">Mi carrito</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="#">Envíos y devoluciones</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul class="footer-contact">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 0 1 2-2h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5Z"/></svg> +54 11 4444-5555</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 4 8 8 8-8"/></svg> hola@omega-mochilas.com</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="3"/></svg> Av. Siempre Viva 742, CABA</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> OMEGA Mochilas. Todos los derechos reservados.</span>
+    <div style="display:flex; gap:1.2rem;">
+      <a href="#">Privacidad</a>
+      <a href="#">Términos</a>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+  <div class="cart-drawer-head">
+    <h3>Tu carrito</h3>
+    <button class="cart-drawer-close" id="cartDrawerClose" aria-label="Cerrar carrito">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="cart-drawer-items" id="cartDrawerItems"></div>
+  <div class="cart-drawer-foot" id="cartDrawerFoot">
+    <div class="summary-row total"><span>Subtotal</span><span id="drawerSubtotal">$0.00</span></div>
+    <a href="carrito.html" class="btn btn-outline btn-block">Ver carrito</a>
+    <a href="carrito.html" class="btn btn-primary btn-block">Finalizar compra</a>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>
